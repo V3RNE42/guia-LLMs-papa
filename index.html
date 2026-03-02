@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guía de IAs para personas normales</title>
+  <style>
+
+    /* ══════════════════════════════════════════
+       TEMA SEPIA-ALMOND (por defecto)
+    ══════════════════════════════════════════ */
+    :root {
+      --bg:      #f5eed8;
+      --surface: #ede3c8;
+      --surface2:#e3d5b0;
+      --accent:  #7c5c32;
+      --accent2: #9c7240;
+      --accent3: #3d6e8a;
+      --green:   #3d6e50;
+      --red:     #8f3828;
+      --yellow:  #8a6610;
+      --text:    #2a1e10;
+      --muted:   #7a6040;
+      --border:  #cfc0a0;
+      --heading: #2a1e10;
+      --radius:  12px;
+
+      /* Hero */
+      --hero-bg:      linear-gradient(135deg, #ede3c8 0%, #f5eed8 55%, #e8d4b0 100%);
+      --hero-overlay: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,92,50,0.13) 0%, transparent 70%);
+      --hero-tag-bg:      rgba(124,92,50,0.12);
+      --hero-tag-color:   #7c5c32;
+      --hero-tag-border:  rgba(124,92,50,0.30);
+      --hero-h1-from: #2a1e10;
+      --hero-h1-to:   #9c7240;
+
+      /* Analogy box */
+      --analogy-bg:     linear-gradient(135deg, rgba(124,92,50,0.07), rgba(61,110,138,0.05));
+      --analogy-border: rgba(124,92,50,0.22);
+      --analogy-color:  #4a3020;
+      --analogy-label:  #7c5c32;
+
+      /* Warn box */
+      --warn-bg:     rgba(138,102,16,0.09);
+      --warn-border: rgba(138,102,16,0.26);
+      --warn-color:  #5a3e08;
+
+      /* Table rows */
+      --tbody-hover: rgba(0,0,0,0.03);
+      --li-divider:  rgba(0,0,0,0.07);
+
+      /* Prompt compare */
+      --prompt-bad-bg:     rgba(143,56,40,0.07);
+      --prompt-bad-border: rgba(143,56,40,0.22);
+      --prompt-good-bg:    rgba(61,110,80,0.07);
+      --prompt-good-border:rgba(61,110,80,0.22);
+
+      /* Pro/con boxes */
+      --pro-bg:     rgba(61,110,80,0.07);
+      --pro-border: rgba(61,110,80,0.20);
+      --con-bg:     rgba(143,56,40,0.07);
+      --con-border: rgba(143,56,40,0.20);
+
+      /* Badges */
+      --badge-yes-bg:     rgba(61,110,80,0.14);
+      --badge-yes-color:  #2f5e40;
+      --badge-yes-border: rgba(61,110,80,0.30);
+      --badge-no-bg:      rgba(143,56,40,0.14);
+      --badge-no-color:   #7a2e1a;
+      --badge-no-border:  rgba(143,56,40,0.30);
+      --badge-wait-bg:    rgba(138,102,16,0.14);
+      --badge-wait-color: #6a4a08;
+      --badge-wait-border:rgba(138,102,16,0.30);
+
+      /* Toggle button */
+      --toggle-shadow: rgba(90,60,20,0.18);
+    }
+
+    /* ══════════════════════════════════════════
+       TEMA OSCURO (alternativo)
+    ══════════════════════════════════════════ */
+    [data-theme="dark"] {
+      --bg:      #0f1117;
+      --surface: #1a1d27;
+      --surface2:#22263a;
+      --accent:  #7c6af7;
+      --accent2: #a78bfa;
+      --accent3: #38bdf8;
+      --green:   #34d399;
+      --red:     #f87171;
+      --yellow:  #fbbf24;
+      --text:    #e2e8f0;
+      --muted:   #8892a4;
+      --border:  #2e3347;
+      --heading: #ffffff;
+
+      --hero-bg:      linear-gradient(135deg, #1a1040 0%, #0f1117 50%, #0a1a2e 100%);
+      --hero-overlay: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,106,247,0.18) 0%, transparent 70%);
+      --hero-tag-bg:     rgba(124,106,247,0.18);
+      --hero-tag-color:  #a78bfa;
+      --hero-tag-border: rgba(124,106,247,0.35);
+      --hero-h1-from: #ffffff;
+      --hero-h1-to:   #a78bfa;
+
+      --analogy-bg:     linear-gradient(135deg, rgba(124,106,247,0.08), rgba(56,189,248,0.06));
+      --analogy-border: rgba(124,106,247,0.25);
+      --analogy-color:  #c4c9e8;
+      --analogy-label:  #a78bfa;
+
+      --warn-bg:     rgba(251,191,36,0.06);
+      --warn-border: rgba(251,191,36,0.25);
+      --warn-color:  #fde68a;
+
+      --tbody-hover: rgba(255,255,255,0.03);
+      --li-divider:  rgba(255,255,255,0.05);
+
+      --prompt-bad-bg:      rgba(248,113,113,0.07);
+      --prompt-bad-border:  rgba(248,113,113,0.25);
+      --prompt-good-bg:     rgba(52,211,153,0.07);
+      --prompt-good-border: rgba(52,211,153,0.25);
+
+      --pro-bg:     rgba(52,211,153,0.06);
+      --pro-border: rgba(52,211,153,0.20);
+      --con-bg:     rgba(248,113,113,0.06);
+      --con-border: rgba(248,113,113,0.20);
+
+      --badge-yes-bg:     rgba(52,211,153,0.15);
+      --badge-yes-color:  #34d399;
+      --badge-yes-border: rgba(52,211,153,0.30);
+      --badge-no-bg:      rgba(248,113,113,0.15);
+      --badge-no-color:   #f87171;
+      --badge-no-border:  rgba(248,113,113,0.30);
+      --badge-wait-bg:    rgba(251,191,36,0.15);
+      --badge-wait-color: #fbbf24;
+      --badge-wait-border:rgba(251,191,36,0.30);
+
+      --toggle-shadow: rgba(0,0,0,0.35);
+    }
+
+    /* ══════════════════════════════════════════
+       TRANSICIÓN SUAVE AL CAMBIAR TEMA
+    ══════════════════════════════════════════ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      transition:
+        background-color 0.35s ease,
+        border-color     0.35s ease,
+        color            0.25s ease,
+        box-shadow       0.35s ease;
+    }
+
+    /* ══════════════════════════════════════════
+       BASE
+    ══════════════════════════════════════════ */
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* ══════════════════════════════════════════
+       THEME TOGGLE BUTTON
+    ══════════════════════════════════════════ */
+    .theme-toggle {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 10px var(--toggle-shadow);
+      font-family: inherit;
+    }
+    .theme-toggle:hover {
+      border-color: var(--accent);
+      color: var(--accent2);
+    }
+    .theme-toggle .t-icon { font-size: 1rem; line-height: 1; }
+
+    /* ══════════════════════════════════════════
+       HERO
+    ══════════════════════════════════════════ */
+    .hero {
+      background: var(--hero-bg);
+      border-bottom: 1px solid var(--border);
+      padding: 72px 24px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--hero-overlay);
+      pointer-events: none;
+    }
+    .hero > * { position: relative; }
+    .hero-tag {
+      display: inline-block;
+      background: var(--hero-tag-bg);
+      color: var(--hero-tag-color);
+      border: 1px solid var(--hero-tag-border);
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--hero-h1-from) 30%, var(--hero-h1-to));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ══════════════════════════════════════════
+       LAYOUT
+    ══════════════════════════════════════════ */
+    .wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+
+    /* ══════════════════════════════════════════
+       TOC
+    ══════════════════════════════════════════ */
+    .toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin: 48px 0 56px;
+    }
+    .toc h2 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+    .toc ol {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 6px 24px;
+      counter-reset: toc;
+    }
+    .toc li { counter-increment: toc; }
+    .toc a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 0;
+    }
+    .toc a::before {
+      content: counter(toc, decimal-leading-zero);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 22px;
+    }
+    .toc a:hover { color: var(--accent2); }
+
+    /* ══════════════════════════════════════════
+       SECCIONES Y TIPOGRAFÍA
+    ══════════════════════════════════════════ */
+    section { margin-bottom: 72px; }
+
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h2.section-title {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+      color: var(--heading);
+    }
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent2);
+      margin: 32px 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    p { margin-bottom: 14px; color: var(--text); }
+
+    /* ══════════════════════════════════════════
+       CARDS
+    ══════════════════════════════════════════ */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 26px;
+      margin: 20px 0;
+    }
+    .card.accent-left { border-left: 3px solid var(--accent); }
+    .card.green-left  { border-left: 3px solid var(--green);  }
+    .card.red-left    { border-left: 3px solid var(--red);    }
+    .card.yellow-left { border-left: 3px solid var(--yellow); }
+
+    /* ══════════════════════════════════════════
+       ANALOGY BOX
+    ══════════════════════════════════════════ */
+    .analogy {
+      background: var(--analogy-bg);
+      border: 1px solid var(--analogy-border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin: 16px 0;
+      font-style: italic;
+      color: var(--analogy-color);
+      position: relative;
+    }
+    .analogy::before {
+      content: '💡 Analogía';
+      font-style: normal;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--analogy-label);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    /* ══════════════════════════════════════════
+       WARN BOX
+    ══════════════════════════════════════════ */
+    .warn {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 16px 0;
+      color: var(--warn-color);
+    }
+    .warn strong { color: var(--yellow); }
+
+    /* ══════════════════════════════════════════
+       TABLAS
+    ══════════════════════════════════════════ */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 20px 0;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    thead tr { background: var(--surface2); }
+    th {
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 16px;
+      border-top: 1px solid var(--border);
+      vertical-align: top;
+    }
+    tbody tr:hover { background: var(--tbody-hover); }
+    td a { color: var(--accent3); text-decoration: none; }
+    td a:hover { text-decoration: underline; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .badge-yes  { background: var(--badge-yes-bg);  color: var(--badge-yes-color);  border: 1px solid var(--badge-yes-border);  }
+    .badge-no   { background: var(--badge-no-bg);   color: var(--badge-no-color);   border: 1px solid var(--badge-no-border);   }
+    .badge-wait { background: var(--badge-wait-bg); color: var(--badge-wait-color); border: 1px solid var(--badge-wait-border); }
+
+    /* ══════════════════════════════════════════
+       PROMPT COMPARE
+    ══════════════════════════════════════════ */
+    .prompt-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 18px 0;
+    }
+    @media (max-width: 600px) { .prompt-compare { grid-template-columns: 1fr; } }
+
+    .prompt-box {
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      font-size: 0.9rem;
+    }
+    .prompt-bad  { background: var(--prompt-bad-bg);  border: 1px solid var(--prompt-bad-border);  }
+    .prompt-good { background: var(--prompt-good-bg); border: 1px solid var(--prompt-good-border); }
+
+    .prompt-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .prompt-bad  .prompt-label { color: var(--red);   }
+    .prompt-good .prompt-label { color: var(--green); }
+    .prompt-box code {
+      font-family: 'Fira Code', 'Courier New', monospace;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    /* ══════════════════════════════════════════
+       COSTAR
+    ══════════════════════════════════════════ */
+    .costar { display: grid; gap: 8px; margin: 18px 0; }
+    .costar-row {
+      display: grid;
+      grid-template-columns: 46px 1fr 2fr;
+      gap: 12px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+    }
+    .costar-letter {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--accent2);
+      text-align: center;
+    }
+    .costar-name { font-weight: 700; font-size: 0.9rem; }
+    .costar-ex   { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+
+    /* ══════════════════════════════════════════
+       TASK GRID
+    ══════════════════════════════════════════ */
+    .task-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 14px;
+      margin: 20px 0;
+    }
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      transition: border-color .2s, transform .2s;
+    }
+    .task-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .task-card .icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .task-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .task-card p  { font-size: 0.82rem; color: var(--muted); margin: 0; }
+    .task-card .winners {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent2);
+    }
+
+    /* ══════════════════════════════════════════
+       PRO / CON
+    ══════════════════════════════════════════ */
+    .pro-con {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 20px 0;
+    }
+    @media (max-width: 560px) { .pro-con { grid-template-columns: 1fr; } }
+
+    .pro-con-box { border-radius: var(--radius); padding: 18px 20px; }
+    .pro-box { background: var(--pro-bg); border: 1px solid var(--pro-border); }
+    .con-box { background: var(--con-bg); border: 1px solid var(--con-border); }
+
+    .pro-con-box h4 {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .pro-box h4 { color: var(--green); }
+    .con-box h4 { color: var(--red);   }
+
+    .pro-con-box ul { list-style: none; }
+    .pro-con-box li {
+      font-size: 0.88rem;
+      color: var(--text);
+      padding: 5px 0;
+      border-bottom: 1px solid var(--li-divider);
+      display: flex;
+      gap: 8px;
+    }
+    .pro-con-box li:last-child { border-bottom: none; }
+
+    /* ══════════════════════════════════════════
+       CONCEPT PILLS
+    ══════════════════════════════════════════ */
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+    .concept-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .concept-pill .emoji { font-size: 1.5rem; margin-bottom: 8px; }
+    .concept-pill h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .concept-pill p  { font-size: 0.8rem; color: var(--muted); margin: 0; }
+
+    /* ══════════════════════════════════════════
+       MISC
+    ══════════════════════════════════════════ */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 56px 0;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  </style>
+</head>
+<body>
+
+<!-- THEME TOGGLE -->
+<button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+  <span class="t-icon" id="themeIcon">🌙</span>
+  <span id="themeLabel">Modo oscuro</span>
+</button>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Guía práctica · Marzo 2026</div>
+  <h1>Inteligencias Artificiales<br>para personas normales</h1>
+  <p>Sin tecnicismos innecesarios, con ejemplos reales y analogías que tienen sentido.</p>
+</div>
+
+<div class="wrapper">
+
+  <!-- TOC -->
+  <nav class="toc">
+    <h2>Índice de contenidos</h2>
+    <ol>
+      <li><a href="#que-es">¿Qué es un LLM exactamente?</a></li>
+      <li><a href="#conceptos">Conceptos clave que vale la pena conocer</a></li>
+      <li><a href="#capacidades">Lo que una IA puede hacer… y lo que NO</a></li>
+      <li><a href="#cual-usar">¿Cuál IA es mejor para cada tarea?</a></li>
+      <li><a href="#prompting">El arte del Prompting</a></li>
+      <li><a href="#metaprompting">Meta-prompting</a></li>
+      <li><a href="#tabla">Tabla resumen de las principales IAs</a></li>
+    </ol>
+  </nav>
+
+  <!-- ── SECCIÓN 1 ── -->
+  <section id="que-es">
+    <div class="section-label">Sección 01</div>
+    <h2 class="section-title">¿Qué es un LLM exactamente?</h2>
+
+    <p><strong>LLM</strong> son las siglas de <em>Large Language Model</em> (Modelo de Lenguaje Grande). Es el tipo de inteligencia artificial que hay detrás de ChatGPT, Claude, Gemini y compañía.</p>
+
+    <div class="analogy">
+      Imagina que alguien ha leído <strong>prácticamente todo lo que existe en internet</strong> —libros, artículos, foros, código, recetas, contratos, conversaciones— hasta una fecha concreta. Esa persona ha absorbido tantos patrones del lenguaje que puede responder a casi cualquier pregunta de forma coherente y útil.<br><br>
+      Pero hay un matiz importante: <strong>no "sabe" las cosas como tú sabes que el fuego quema</strong>. Las IAs generan respuestas prediciendo qué palabra o frase viene a continuación de manera estadísticamente razonable. No entienden el mundo; reconocen patrones en el texto con una sofisticación enorme.
+    </div>
+
+    <p>Si le preguntas a alguien que ha leído mil novelas de medicina cómo se trata una gripe, te dará una respuesta bastante buena. Pero si le pides que te opere... ahí la cosa cambia. Esta distinción es clave para entender cuándo confiar en una IA y cuándo no.</p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── SECCIÓN 2 ── -->
+  <section id="conceptos">
+    <div class="section-label">Sección 02</div>
+    <h2 class="section-title">Conceptos clave que vale la pena conocer</h2>
+
+    <h3>🌡️ Temperatura</h3>
+    <p>La <strong>temperatura</strong> controla qué tan "creativa" o "predecible" es la respuesta de la IA.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Temperatura baja</th><th>Temperatura alta</th></tr></thead>
+        <tbody>
+          <tr><td>Respuestas más seguras y consistentes</td><td>Respuestas más variadas y creativas</td></tr>
+          <tr><td>Ideal para tareas técnicas o factuales</td><td>Ideal para brainstorming o ficción</td></tr>
+          <tr><td>Siempre dice más o menos lo mismo</td><td>Puede sorprenderte (para bien o para mal)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="analogy">
+      Es como el dial de "improvisación" de un músico. Temperatura baja = toca la partitura tal cual. Temperatura alta = se pone a improvisar jazz.
+    </div>
+    <p style="color: var(--muted); font-size: 0.88rem;">En la mayoría de interfaces (ChatGPT, Claude) no controlas esto directamente, pero el modelo lo ajusta solo según el contexto. Algunas APIs y herramientas avanzadas sí te permiten tocarlo.</p>
+
+    <h3>📜 Ventana de contexto</h3>
+    <p>La <strong>ventana de contexto</strong> es la cantidad de texto que la IA puede "tener en mente" en una misma conversación. Se mide en <strong>tokens</strong> (bloques de texto — aproximadamente 1 token ≈ ¾ de palabra en español).</p>
+    <div class="analogy">
+      La ventana de contexto es el tamaño de la mesa de trabajo de la IA. Todo lo que quepa en la mesa (tu conversación, documentos pegados, historial) lo puede ver y usar. Lo que no cabe, lo olvida.
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Modelo</th><th>Ventana de contexto aprox.</th><th>Equivale a...</th></tr></thead>
+        <tbody>
+          <tr><td>GPT-4o</td><td>~128.000 tokens</td><td>~300 páginas</td></tr>
+          <tr><td>Claude 3.7 Sonnet</td><td>~200.000 tokens</td><td>~450 páginas</td></tr>
+          <tr><td>Gemini 1.5 Pro</td><td>~1.000.000 tokens</td><td>~2.000 páginas</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><strong>Tip:</strong> Si la IA parece "olvidar" lo que dijiste al principio de una conversación larga, es porque la mesa se llenó. Empieza una conversación nueva y resume lo esencial al principio.</div>
+
+    <h3>📉 A más conversación, más errores tontos</h3>
+    <p>Aquí viene algo que mucha gente no sabe y que explica muchas frustraciones: <strong>cuanto más larga es la conversación, peor rinde la IA</strong>. No es que se canse ni que se aburra — es que la ventana de contexto se va llenando, y mantener coherencia sobre todo lo anterior le cuesta cada vez más.</p>
+
+    <div class="analogy">
+      Imagina que estás haciendo un puzzle muy grande sobre una mesa pequeña. Al principio tienes espacio de sobra, ves bien las piezas y encajan sin problema. Pero a medida que el puzzle crece, las piezas se amontonan, algunas caen al suelo sin que te des cuenta, y empiezas a colocar cosas en el sitio equivocado porque ya no tienes perspectiva del conjunto. La IA hace algo parecido: cuando la conversación es muy larga, pierde de vista el contexto completo y comete fallos que jamás cometería en una conversación corta.
+    </div>
+
+    <p>Esto se traduce en síntomas muy concretos: la IA empieza a contradecirse con lo que dijo antes, ignora instrucciones que le diste al principio, repite información que ya había dado, o comete errores lógicos simples que en otros momentos no cometería. No es que la IA sea "mala" — es que está gestionando demasiada información a la vez.</p>
+
+    <div class="card red-left">
+      <strong>Regla práctica:</strong> Si sientes que la IA está dando respuestas raras, inconsistentes o "más torpes de lo normal", probablemente la conversación es demasiado larga. <strong>La solución más efectiva es empezar una conversación nueva</strong> con un resumen conciso de lo importante, en vez de seguir en la misma hasta el infinito.
+    </div>
+
+    <h3>🎭 System prompt</h3>
+    <p>El <strong>system prompt</strong> es un mensaje oculto que le da instrucciones a la IA antes de que empieces a hablar con ella. Tú no lo ves normalmente, pero define el "carácter" y las reglas del asistente.</p>
+    <div class="analogy">
+      Es como el briefing que le da una empresa a un trabajador nuevo antes de atender clientes: "Responde siempre en formal", "No hables de la competencia", "Eres un experto en finanzas personales". El cliente (tú) no oye ese briefing, pero nota sus efectos.
+    </div>
+    <p>Algunas plataformas te dejan crear tus propios system prompts — muy útil para tener un asistente personalizado a tu trabajo o estilo.</p>
+
+    <h3>🔌 MCP — Model Context Protocol</h3>
+    <p>El <strong>MCP</strong> (Protocolo de Contexto de Modelo) es una forma estándar de conectar una IA con herramientas y fuentes de datos externas. En términos simples: es lo que le permite a una IA salir de su "burbuja" y hacer cosas en el mundo real.</p>
+    <div class="analogy">
+      La IA sola es como un consultor brillante encerrado en una habitación sin ventanas, sin teléfono y sin ordenador. Sabe muchísimo, pero no puede consultar nada en tiempo real ni tocar nada fuera de la habitación. El MCP es como darle teléfono, acceso a internet y la capacidad de abrir programas en tu ordenador.
+    </div>
+    <p><strong>Ejemplos concretos de lo que permite el MCP:</strong></p>
+    <div class="concept-grid">
+      <div class="concept-pill"><div class="emoji">📁</div><h4>Archivos locales</h4><p>Leer y escribir ficheros en tu ordenador sin copiar y pegar.</p></div>
+      <div class="concept-pill"><div class="emoji">🌐</div><h4>Internet en tiempo real</h4><p>Buscar información actualizada mientras responde.</p></div>
+      <div class="concept-pill"><div class="emoji">📧</div><h4>Email y calendario</h4><p>Leer y responder correos, añadir eventos directamente.</p></div>
+      <div class="concept-pill"><div class="emoji">📊</div><h4>Hojas de cálculo</h4><p>Consultar y modificar Google Sheets o Excel.</p></div>
+      <div class="concept-pill"><div class="emoji">🗃️</div><h4>Bases de datos</h4><p>Consultar datos de tu empresa en tiempo real.</p></div>
+      <div class="concept-pill"><div class="emoji">🔗</div><h4>Plataformas externas</h4><p>Interactuar con Notion, Slack, GitHub, Trello…</p></div>
+    </div>
+    <div class="card accent-left">Sin MCP, la IA es un oráculo que responde preguntas. <strong>Con MCP, la IA puede convertirse en un asistente que realmente hace cosas por ti.</strong></div>
+
+    <h3>🌀 Alucinaciones</h3>
+    <p>Las <strong>alucinaciones</strong> son cuando una IA inventa información con total confianza. No miente intencionalmente; simplemente "predice" una respuesta plausible que resulta ser incorrecta.</p>
+    <div class="analogy">
+      Imagina a alguien que nunca dice "no sé". Si no sabe la respuesta, improvisa algo que <em>suena</em> correcto. El problema es que lo dice con el mismo tono seguro que cuando sí lo sabe.
+    </div>
+    <div class="warn"><strong>Regla de oro:</strong> Nunca confíes ciegamente en datos específicos que te dé una IA — fechas, cifras, nombres, citas textuales, referencias bibliográficas. Siempre verifica en fuentes directas.</div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── SECCIÓN 3 ── -->
+  <section id="capacidades">
+    <div class="section-label">Sección 03</div>
+    <h2 class="section-title">Lo que una IA puede hacer… y lo que NO</h2>
+
+    <div class="pro-con">
+      <div class="pro-con-box pro-box">
+        <h4>✅ En lo que son muy buenas</h4>
+        <ul>
+          <li><span>✍️</span>Redactar, resumir y editar textos</li>
+          <li><span>🌍</span>Traducir idiomas</li>
+          <li><span>🧩</span>Explicar conceptos complejos</li>
+          <li><span>💡</span>Brainstorming e ideas</li>
+          <li><span>💻</span>Ayudar con código</li>
+          <li><span>📋</span>Estructurar y organizar información</li>
+          <li><span>🎭</span>Simular conversaciones o roles</li>
+          <li><span>📄</span>Analizar y resumir documentos</li>
+        </ul>
+      </div>
+      <div class="pro-con-box con-box">
+        <h4>❌ Donde NO debes confiar ciegamente</h4>
+        <ul>
+          <li><span>🔢</span>Matemáticas complejas</li>
+          <li><span>📰</span>Información actualizada o reciente</li>
+          <li><span>⚖️</span>Consejos legales, médicos o financieros</li>
+          <li><span>📅</span>Fechas y datos muy específicos</li>
+          <li><span>📚</span>Citas y referencias bibliográficas</li>
+          <li><span>🔐</span>Gestión de datos sensibles o privados</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>🔢 ¿Por qué fallan en matemáticas?</h3>
+    <p>Las IAs generan texto. Cuando hacen matemáticas, "predicen" los pasos y el resultado como si fueran texto, no como lo haría una calculadora. Para sumas simples suelen acertar. Para cálculos complejos, el error puede colarse en cualquier paso intermedio.</p>
+    <div class="analogy">
+      Pedirle a alguien que solo ha leído libros de matemáticas (pero nunca ha usado una calculadora) que haga una raíz cuadrada de cabeza. Puede que te dé algo parecido, pero no lo des por bueno.
+    </div>
+    <div class="card green-left"><strong>Solución práctica:</strong> Usa la IA para entender el <em>método</em> o los <em>pasos</em> de un problema, pero valida el resultado con una calculadora o Wolfram Alpha.</div>
+
+    <h3>📰 ¿Por qué fallan en información actualizada?</h3>
+    <p>Los modelos tienen una <strong>"fecha de corte"</strong> de su entrenamiento. No saben qué pasó después de esa fecha. Además, aunque saben cosas de antes, pueden mezclarlas o recordarlas mal.</p>
+    <div class="analogy">
+      Es como preguntarle a alguien que estuvo en coma dos años qué está pasando en las noticias. Lo que sabe de antes puede estar desactualizado, y lo que pasó mientras dormía, sencillamente no lo sabe.
+    </div>
+    <div class="card green-left"><strong>Solución práctica:</strong> Para información actualizada usa IAs con búsqueda web activada (Perplexity, Gemini con búsqueda, ChatGPT con búsqueda) y contrasta con fuentes directas.</div>
+
+    <h3>🔐 Privacidad: lo que nunca debes pegar en una IA</h3>
+    <div class="warn">
+      <strong>No pegues jamás:</strong> contraseñas, DNIs, datos bancarios, información confidencial de tu empresa, ni datos personales de terceros. Esos datos pueden ser usados para entrenar futuros modelos o estar expuestos según los términos del servicio.
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── SECCIÓN 4 ── -->
+  <section id="cual-usar">
+    <div class="section-label">Sección 04</div>
+    <h2 class="section-title">¿Cuál IA es mejor para cada tarea?</h2>
+
+    <div class="task-grid">
+      <div class="task-card">
+        <div class="icon">✍️</div>
+        <h4>Escritura y redacción</h4>
+        <p>Emails, artículos, textos creativos, corrección de estilo.</p>
+        <div class="winners">★ Claude, ChatGPT-4o, Gemini</div>
+      </div>
+      <div class="task-card">
+        <div class="icon">💻</div>
+        <h4>Programación y código</h4>
+        <p>Escribir, revisar, explicar o depurar código.</p>
+        <div class="winners">★ Claude, GPT-4o, Copilot</div>
+      </div>
+      <div class="task-card">
+        <div class="icon">🔍</div>
+        <h4>Investigación actualizada</h4>
+        <p>Buscar info reciente con fuentes verificadas.</p>
+        <div class="winners">★ Perplexity, Gemini, ChatGPT</div>
+      </div>
+      <div class="task-card">
+        <div class="icon">🎨</div>
+        <h4>Generación de imágenes</h4>
+        <p>Crear ilustraciones, fotos y arte con texto.</p>
+        <div class="winners">★ Midjourney, DALL-E 3, Firefly</div>
+      </div>
+      <div class="task-card">
+        <div class="icon">📊</div>
+        <h4>Análisis de datos y PDFs</h4>
+        <p>Subir archivos, extraer conclusiones, hacer gráficas.</p>
+        <div class="winners">★ ChatGPT Plus, Claude, Gemini</div>
+      </div>
+      <div class="task-card">
+        <div class="icon">📋</div>
+        <h4>Office y productividad</h4>
+        <p>Word, Excel, Teams, PowerPoint integrados.</p>
+        <div class="winners">★ Copilot (Microsoft 365)</div>
+      </div>
+      <div class="task-card">
+        <div class="icon">🤖</div>
+        <h4>Automatización y agentes</h4>
+        <p>Tareas multi-paso, navegar la web, operar el PC.</p>
+        <div class="winners">★ MANUS, Claude + MCP</div>
+      </div>
+      <div class="task-card">
+        <div class="icon">📓</div>
+        <h4>Analizar tus propios docs</h4>
+        <p>Conversar con tus notas, PDFs o apuntes.</p>
+        <div class="winners">★ NotebookLM (Google)</div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── SECCIÓN 5 ── -->
+  <section id="prompting">
+    <div class="section-label">Sección 05</div>
+    <h2 class="section-title">El arte del Prompting</h2>
+
+    <p>El <strong>prompting</strong> es simplemente cómo le hablas a la IA. Y como en cualquier comunicación, hay formas de hacerlo bien y formas de hacerlo mal.</p>
+
+    <h3>📝 Prompt malo vs. Prompt bueno</h3>
+
+    <p style="margin-bottom: 6px; color: var(--muted); font-size: 0.85rem;">Ejemplo 1 — Resumir un documento</p>
+    <div class="prompt-compare">
+      <div class="prompt-box prompt-bad">
+        <div class="prompt-label">❌ Malo</div>
+        <code>Resume esto.</code>
+      </div>
+      <div class="prompt-box prompt-good">
+        <div class="prompt-label">✅ Bueno</div>
+        <code>Resume este contrato de arrendamiento en 5 puntos clave. El resumen es para mi madre, que no tiene formación legal, así que usa lenguaje sencillo y destaca especialmente las cláusulas sobre rescisión anticipada.</code>
+      </div>
+    </div>
+
+    <p style="margin-bottom: 6px; color: var(--muted); font-size: 0.85rem;">Ejemplo 2 — Escribir un email</p>
+    <div class="prompt-compare">
+      <div class="prompt-box prompt-bad">
+        <div class="prompt-label">❌ Malo</div>
+        <code>Escribe un email para mi jefe.</code>
+      </div>
+      <div class="prompt-box prompt-good">
+        <div class="prompt-label">✅ Bueno</div>
+        <code>Escribe un email formal en español para mi jefe, Carlos Martínez. Quiero pedirle una reunión la próxima semana para revisar los objetivos del Q2. Tono profesional pero cercano (nos llevamos bien). Máximo 4 líneas.</code>
+      </div>
+    </div>
+
+    <p style="margin-bottom: 6px; color: var(--muted); font-size: 0.85rem;">Ejemplo 3 — Tomar una decisión</p>
+    <div class="prompt-compare">
+      <div class="prompt-box prompt-bad">
+        <div class="prompt-label">❌ Malo</div>
+        <code>¿Qué coche compro?</code>
+      </div>
+      <div class="prompt-box prompt-good">
+        <div class="prompt-label">✅ Bueno</div>
+        <code>Decido entre un Toyota Corolla híbrido de 2ª mano (2020, 40.000 km, 22.000€) y un Dacia Sandero nuevo de gasolina (17.000€). Hago 15.000 km/año en ciudad. Priorizo el coste total a 5 años. ¿Cuál recomiendas y por qué?</code>
+      </div>
+    </div>
+
+    <h3>🔑 Las claves de un buen prompt</h3>
+    <div class="card accent-left" style="margin-bottom: 8px;"><strong>1. Contexto:</strong> Explica quién eres o cuál es tu situación. La IA no sabe nada de ti hasta que se lo dices.</div>
+    <div class="card accent-left" style="margin-bottom: 8px;"><strong>2. Tarea clara:</strong> Di exactamente qué quieres. ¿Resumir? ¿Reescribir? ¿Comparar? ¿Explicar?</div>
+    <div class="card accent-left" style="margin-bottom: 8px;"><strong>3. Formato deseado:</strong> ¿Lista, párrafo, tabla, email? Díselo explícitamente.</div>
+    <div class="card accent-left" style="margin-bottom: 8px;"><strong>4. Audiencia o tono:</strong> ¿Para quién es? ¿Formal o informal? ¿Técnico o divulgativo?</div>
+    <div class="card accent-left" style="margin-bottom: 8px;"><strong>5. Restricciones:</strong> ¿Hay algo que NO debe hacer? ¿Límite de palabras? ¿Temas a evitar?</div>
+    <div class="card accent-left"><strong>6. Ejemplo (opcional pero poderoso):</strong> Si puedes mostrarle un ejemplo del resultado que quieres, la calidad mejora notablemente.</div>
+
+    <h3>🧭 La estructura COSTAR</h3>
+    <p>Para prompts complejos, usa esta guía mental:</p>
+    <div class="costar">
+      <div class="costar-row">
+        <div class="costar-letter">C</div>
+        <div class="costar-name">Contexto</div>
+        <div class="costar-ex">"Soy community manager de una pequeña cafetería en Madrid"</div>
+      </div>
+      <div class="costar-row">
+        <div class="costar-letter">O</div>
+        <div class="costar-name">Objetivo</div>
+        <div class="costar-ex">"Quiero crear un post para Instagram"</div>
+      </div>
+      <div class="costar-row">
+        <div class="costar-letter">S</div>
+        <div class="costar-name">Estilo</div>
+        <div class="costar-ex">"Tono cercano, con humor suave, sin emojis excesivos"</div>
+      </div>
+      <div class="costar-row">
+        <div class="costar-letter">T</div>
+        <div class="costar-name">Tarea</div>
+        <div class="costar-ex">"Anuncia nuestra nueva tarta de queso de temporada"</div>
+      </div>
+      <div class="costar-row">
+        <div class="costar-letter">A</div>
+        <div class="costar-name">Audiencia</div>
+        <div class="costar-ex">"Seguidores locales de 25-45 años que valoran lo artesanal"</div>
+      </div>
+      <div class="costar-row">
+        <div class="costar-letter">R</div>
+        <div class="costar-name">Restricciones</div>
+        <div class="costar-ex">"Máximo 150 caracteres, sin hashtags en el cuerpo del texto"</div>
+      </div>
+    </div>
+    <p style="color: var(--muted); font-size: 0.85rem;">No necesitas usar todas las letras siempre, pero tenerlas en mente evita olvidar información clave.</p>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── SECCIÓN 6 ── -->
+  <section id="metaprompting">
+    <div class="section-label">Sección 06</div>
+    <h2 class="section-title">Meta-prompting</h2>
+    <p>El <strong>meta-prompting</strong> consiste en usar la propia IA para mejorar tus prompts o para generar instrucciones que luego vas a darle a otra IA (o a la misma). Es usar la IA para hablar mejor con la IA.</p>
+
+    <h3>💬 Ejemplo práctico</h3>
+    <p>Imagina que quieres que una IA te ayude a preparar una presentación, pero no sabes cómo pedírselo bien:</p>
+    <div class="card accent-left">
+      <em>"Necesito pedirle a una IA que me ayude a crear una presentación de PowerPoint con los resultados de ventas de mi equipo para el director comercial. Ayúdame a escribir el prompt perfecto para conseguir el mejor resultado posible."</em>
+    </div>
+    <p>La IA te devolverá un prompt mucho más elaborado y efectivo que el que tú habrías escrito, listo para usar.</p>
+
+    <h3>🛠️ Otros usos del meta-prompting</h3>
+    <div class="card accent-left" style="margin-bottom: 8px;">
+      <strong>Mejorar un prompt que ya tienes:</strong> <em>"Este es mi prompt: [tu prompt]. ¿Cómo podría mejorarlo para obtener resultados más precisos?"</em>
+    </div>
+    <div class="card accent-left" style="margin-bottom: 8px;">
+      <strong>Crear un asistente personalizado:</strong> <em>"Quiero un asistente para mis tareas de RRHH. Ayúdame a escribir las instrucciones de sistema para que se comporte de la forma más útil posible."</em>
+    </div>
+    <div class="card accent-left">
+      <strong>Depurar un prompt que no funciona:</strong> <em>"Le pedí esto y obtuve esto otro. ¿Por qué crees que no dio el resultado esperado? ¿Cómo lo reformularías?"</em>
+    </div>
+
+    <div class="card yellow-left" style="margin-top: 24px;">
+      El meta-prompting es especialmente valioso cuando empiezas. En vez de frustrarte porque la IA "no te entiende", <strong>usa la propia IA para aprender a comunicarte mejor con ella</strong>.
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── SECCIÓN 7 ── -->
+  <section id="tabla">
+    <div class="section-label">Sección 07</div>
+    <h2 class="section-title">Tabla resumen de las principales IAs</h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Empresa</th>
+            <th>Fortalezas principales</th>
+            <th>Gratis</th>
+            <th>URL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>ChatGPT</strong></td>
+            <td>OpenAI</td>
+            <td>Uso general, ecosistema amplio, análisis de datos, imágenes (DALL-E)</td>
+            <td><span class="badge badge-yes">Sí</span></td>
+            <td><a href="https://chat.openai.com" target="_blank">chat.openai.com</a></td>
+          </tr>
+          <tr>
+            <td><strong>Claude</strong></td>
+            <td>Anthropic</td>
+            <td>Redacción de alta calidad, razonamiento, documentos largos, código</td>
+            <td><span class="badge badge-yes">Sí</span></td>
+            <td><a href="https://claude.ai" target="_blank">claude.ai</a></td>
+          </tr>
+          <tr>
+            <td><strong>Gemini</strong></td>
+            <td>Google</td>
+            <td>Integración con Google Workspace, búsqueda web en tiempo real, multimedia</td>
+            <td><span class="badge badge-yes">Sí</span></td>
+            <td><a href="https://gemini.google.com" target="_blank">gemini.google.com</a></td>
+          </tr>
+          <tr>
+            <td><strong>Copilot</strong></td>
+            <td>Microsoft</td>
+            <td>Integración con Office 365, Word, Excel, Teams, PowerPoint</td>
+            <td><span class="badge badge-yes">Sí</span></td>
+            <td><a href="https://copilot.microsoft.com" target="_blank">copilot.microsoft.com</a></td>
+          </tr>
+          <tr>
+            <td><strong>Perplexity</strong></td>
+            <td>Perplexity AI</td>
+            <td>Búsqueda web con fuentes citadas, investigación actualizada</td>
+            <td><span class="badge badge-yes">Sí</span></td>
+            <td><a href="https://www.perplexity.ai" target="_blank">perplexity.ai</a></td>
+          </tr>
+          <tr>
+            <td><strong>Grok</strong></td>
+            <td>xAI</td>
+            <td>Integración con X (Twitter), tendencias en tiempo real, tono directo</td>
+            <td><span class="badge badge-yes">Sí*</span></td>
+            <td><a href="https://grok.com" target="_blank">grok.com</a></td>
+          </tr>
+          <tr>
+            <td><strong>Mistral</strong></td>
+            <td>Mistral AI</td>
+            <td>Modelos europeos, eficientes, privacidad, buena relación calidad/velocidad</td>
+            <td><span class="badge badge-yes">Sí</span></td>
+            <td><a href="https://chat.mistral.ai" target="_blank">chat.mistral.ai</a></td>
+          </tr>
+          <tr>
+            <td><strong>MANUS</strong></td>
+            <td>Monica AI</td>
+            <td>Agente autónomo: navega, usa el ordenador, hace tareas multi-paso</td>
+            <td><span class="badge badge-wait">Lista espera</span></td>
+            <td><a href="https://manus.im" target="_blank">manus.im</a></td>
+          </tr>
+          <tr>
+            <td><strong>Midjourney</strong></td>
+            <td>Midjourney</td>
+            <td>Generación de imágenes artísticas de la más alta calidad</td>
+            <td><span class="badge badge-no">No</span></td>
+            <td><a href="https://www.midjourney.com" target="_blank">midjourney.com</a></td>
+          </tr>
+          <tr>
+            <td><strong>Adobe Firefly</strong></td>
+            <td>Adobe</td>
+            <td>Imágenes para uso comercial seguro, integración con Creative Cloud</td>
+            <td><span class="badge badge-yes">Sí*</span></td>
+            <td><a href="https://firefly.adobe.com" target="_blank">firefly.adobe.com</a></td>
+          </tr>
+          <tr>
+            <td><strong>NotebookLM</strong></td>
+            <td>Google</td>
+            <td>Conversar con tus propios documentos y notas, generar podcasts</td>
+            <td><span class="badge badge-yes">Sí</span></td>
+            <td><a href="https://notebooklm.google.com" target="_blank">notebooklm.google.com</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color: var(--muted); font-size: 0.82rem;">* Requiere cuenta o tiene créditos/usos limitados en versión gratuita.</p>
+  </section>
+
+  <hr class="divider">
+
+  <div class="card accent-left">
+    <h3 style="margin: 0 0 10px; color: var(--accent2);">Un último consejo</h3>
+    <p style="margin-bottom: 10px;">La mejor forma de aprender a usar estas herramientas es <strong>experimentar sin miedo</strong>. Si una respuesta no te convence, di exactamente por qué ("esto está demasiado formal", "necesito más ejemplos", "esto es demasiado largo") y pide que lo rehaga. Las IAs están diseñadas para iterar contigo.</p>
+    <p style="margin: 0; color: var(--muted);">Y recuerda: <strong style="color: var(--text);">la IA es una herramienta, no un oráculo</strong>. Úsala para ahorrar tiempo, explorar ideas y mejorar tu trabajo, pero mantén siempre tu criterio y sentido común activados.</p>
+  </div>
+
+</div>
+
+<footer>
+  Guía elaborada en marzo de 2026 · El campo de la IA evoluciona muy rápido; algunas referencias pueden quedar desactualizadas.
+</footer>
+
+<script>
+  (function () {
+    const html   = document.documentElement;
+    const btn    = document.getElementById('themeToggle');
+    const icon   = document.getElementById('themeIcon');
+    const label  = document.getElementById('themeLabel');
+
+    function applyDark() {
+      html.setAttribute('data-theme', 'dark');
+      icon.textContent  = '📜';
+      label.textContent = 'Modo sepia';
+      localStorage.setItem('guia-ia-theme', 'dark');
+    }
+
+    function applySepia() {
+      html.removeAttribute('data-theme');
+      icon.textContent  = '🌙';
+      label.textContent = 'Modo oscuro';
+      localStorage.setItem('guia-ia-theme', 'sepia');
+    }
+
+    /* Restaurar preferencia guardada */
+    if (localStorage.getItem('guia-ia-theme') === 'dark') applyDark();
+
+    btn.addEventListener('click', function () {
+      html.getAttribute('data-theme') === 'dark' ? applySepia() : applyDark();
+    });
+  })();
+</script>
+
+</body>
+</html>
